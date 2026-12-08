@@ -1,0 +1,56 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b6bd3f5f-dacc-41da-8bf2-f1c3f3bbcad2",
+  "prevIds": [
+    "49277724-472e-4a27-bdef-fd1b07a71003"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "face_references",
+        "face_references_storage_key_unique"
+      ],
+      "writes": [
+        "s|idx|public.face_references_storage_key_unique",
+        "n|idx|public.face_references_storage_key_unique",
+        "e|idx|public.face_references_storage_key_unique",
+        "n|rel|public.face_references_storage_key_unique"
+      ],
+      "reads": [
+        "n|tbl|public.face_references",
+        "n|sch|public",
+        "n|col|public.face_references.storage_key"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "face_references",
+        "name": "face_references_storage_key_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "storage_key",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

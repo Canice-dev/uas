@@ -9,7 +9,9 @@ The Drizzle schema is in `src/db/schema.ts`. Copy `.env.example` to `.env.local`
 
 Generate a migration after changing the schema with `npm run db:generate -- --name <migration_name>`. Review the generated SQL, then apply it with `npm run db:migrate`.
 
-To insert the demo admin and lecturer accounts, set `SEED_ADMIN_PASSWORD`, `SEED_LECTURER_ONE_PASSWORD`, and `SEED_LECTURER_TWO_PASSWORD` in `.env` (each at least 12 characters), apply migrations, then run `npm run db:seed`. The seed command creates a demo faculty and department and can be rerun safely. The demo account emails are printed when seeding completes.
+To insert the demo admin and lecturer accounts, set `SEED_ADMIN_PASSWORD`, `SEED_LECTURER_ONE_PASSWORD`, and `SEED_LECTURER_TWO_PASSWORD` in `.env` (each at least 12 characters), then run `npm run db:seed`.
+
+To seed one student with a face reference, set `SEED_STUDENT_REFERENCE_IMAGE` to a local JPEG, PNG, or WebP file (up to 10 MB), set the Cloudinary server credentials, then run `npm run db:seed:student`. The script uploads the image as an authenticated Cloudinary asset and stores its public ID in `face_references.storage_key`. Student details can be changed through the `SEED_STUDENT_*` variables. Both seed commands create the demo faculty and department as needed and can be rerun safely. Apply migrations first.
 
 ## Getting Started
 

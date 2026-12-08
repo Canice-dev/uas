@@ -116,7 +116,10 @@ export const faceReferences = pgTable(
     deletedAt: timestamp('deleted_at', { withTimezone: true }),
     createdAt: createdAt(),
   },
-  (table) => [index('face_references_student_id_idx').on(table.studentId)],
+  (table) => [
+    uniqueIndex('face_references_storage_key_unique').on(table.storageKey),
+    index('face_references_student_id_idx').on(table.studentId),
+  ],
 )
 
 export const lecturers = pgTable(

@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "face_references_storage_key_unique" ON "face_references" ("storage_key");
