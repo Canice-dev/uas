@@ -9,6 +9,8 @@ The Drizzle schema is in `src/db/schema.ts`. Copy `.env.example` to `.env.local`
 
 Generate a migration after changing the schema with `npm run db:generate -- --name <migration_name>`. Review the generated SQL, then apply it with `npm run db:migrate`.
 
+To insert the demo admin and lecturer accounts, set `SEED_ADMIN_PASSWORD`, `SEED_LECTURER_ONE_PASSWORD`, and `SEED_LECTURER_TWO_PASSWORD` in `.env` (each at least 12 characters), apply migrations, then run `npm run db:seed`. The seed command creates a demo faculty and department and can be rerun safely. The demo account emails are printed when seeding completes.
+
 ## Getting Started
 
 First, run the development server:
