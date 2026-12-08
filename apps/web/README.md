@@ -1,5 +1,14 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Database
+
+The Drizzle schema is in `src/db/schema.ts`. Copy `.env.example` to `.env.local`, then set both Neon connection strings:
+
+- `DATABASE_URL` is the connection string used by the app (Neon recommends the pooled URL).
+- `DATABASE_URL_UNPOOLED` is optional and used by Drizzle Kit when provided; Neon recommends its direct URL for migrations. Drizzle Kit falls back to `DATABASE_URL` if it is unset.
+
+Generate a migration after changing the schema with `npm run db:generate -- --name <migration_name>`. Review the generated SQL, then apply it with `npm run db:migrate`.
+
 ## Getting Started
 
 First, run the development server:

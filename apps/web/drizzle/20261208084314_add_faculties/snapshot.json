@@ -1,0 +1,326 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "49277724-472e-4a27-bdef-fd1b07a71003",
+  "prevIds": [
+    "dbae8df5-f083-4513-bf5f-a8ee2292d340"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "faculties"
+      ],
+      "writes": [
+        "s|tbl|public.faculties",
+        "n|tbl|public.faculties",
+        "e|tbl|public.faculties",
+        "n|rel|public.faculties",
+        "n|type|public.faculties",
+        "n|rel|public.faculties_pkey",
+        "n|rel|public.faculties_external_id_key",
+        "n|rel|public.faculties_name_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "departments",
+        "faculty_id"
+      ],
+      "writes": [
+        "s|col|public.departments.faculty_id",
+        "n|col|public.departments.faculty_id",
+        "e|col|public.departments.faculty_id"
+      ],
+      "reads": [
+        "n|tbl|public.departments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "sync_runs",
+        "faculties_processed"
+      ],
+      "writes": [
+        "s|col|public.sync_runs.faculties_processed",
+        "n|col|public.sync_runs.faculties_processed",
+        "e|col|public.sync_runs.faculties_processed"
+      ],
+      "reads": [
+        "n|tbl|public.sync_runs",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "departments",
+        "departments_faculty_name_unique"
+      ],
+      "writes": [
+        "s|idx|public.departments_faculty_name_unique",
+        "n|idx|public.departments_faculty_name_unique",
+        "e|idx|public.departments_faculty_name_unique",
+        "n|rel|public.departments_faculty_name_unique"
+      ],
+      "reads": [
+        "n|tbl|public.departments",
+        "n|sch|public",
+        "n|col|public.departments.faculty_id",
+        "n|col|public.departments.name"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "departments"
+      ],
+      "writes": [
+        "s|fk|public.departments.departments_faculty_id_faculties_id_fkey",
+        "n|fk|public.departments.departments_faculty_id_faculties_id_fkey",
+        "e|fk|public.departments.departments_faculty_id_faculties_id_fkey",
+        "n|con|public.departments.departments_faculty_id_faculties_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.departments",
+        "n|sch|public",
+        "n|tbl|public.faculties",
+        "n|sch|public",
+        "n|col|public.departments.faculty_id",
+        "n|col|public.faculties.id",
+        "e|uniqueness|public.faculties.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "faculties",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "departments",
+        "name": "faculty_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "faculties",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "faculties",
+        "name": "external_id",
+        "type": "varchar(160)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "faculties",
+        "name": "name",
+        "type": "varchar(200)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "faculties",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "faculties",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "sync_runs",
+        "name": "faculties_processed",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "departments",
+        "name": "departments_faculty_name_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "faculty_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "name",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "departments",
+        "name": "departments_faculty_id_faculties_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "faculty_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "faculties",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "faculties",
+        "name": "faculties_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "faculties",
+        "name": "faculties_external_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "external_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "faculties",
+        "name": "faculties_name_key",
+        "nameExplicit": false,
+        "columns": [
+          "name"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}
