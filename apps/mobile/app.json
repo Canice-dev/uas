@@ -42,6 +42,7 @@
           "barcodeScannerEnabled": true
         }
       ],
+      "@nitro-mlkit/face-recognition",
       [
         "expo-location",
         {
